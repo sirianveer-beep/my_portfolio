@@ -1,0 +1,101 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Skills | Shreedevi{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="container position-relative">
+    <div class="section-tag">— expertise —</div>
+    <h1 class="section-title">My <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Skills</span></h1>
+  </div>
+</div>
+
+<section class="skills-section">
+  <div class="container">
+
+    {% if frontend %}
+    <div class="cat-badge fade-in"><i class="bi bi-window"></i> Frontend</div>
+    <div class="row g-4 mb-5">
+      {% for skill in frontend %}
+      <div class="col-md-6 fade-in">
+        <div class="card-dark skill-item">
+          <div class="skill-header">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-pct">{{ skill.proficiency }}%</span>
+          </div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" data-pct="{{ skill.proficiency }}"></div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if backend %}
+    <div class="cat-badge fade-in"><i class="bi bi-server"></i> Backend</div>
+    <div class="row g-4 mb-5">
+      {% for skill in backend %}
+      <div class="col-md-6 fade-in">
+        <div class="card-dark skill-item">
+          <div class="skill-header">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-pct">{{ skill.proficiency }}%</span>
+          </div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" data-pct="{{ skill.proficiency }}"></div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if database %}
+    <div class="cat-badge fade-in"><i class="bi bi-database"></i> Database</div>
+    <div class="row g-4 mb-5">
+      {% for skill in database %}
+      <div class="col-md-6 fade-in">
+        <div class="card-dark skill-item">
+          <div class="skill-header">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-pct">{{ skill.proficiency }}%</span>
+          </div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" data-pct="{{ skill.proficiency }}"></div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if tools %}
+    <div class="cat-badge fade-in"><i class="bi bi-tools"></i> Tools & Others</div>
+    <div class="row g-4 mb-5">
+      {% for skill in tools %}
+      <div class="col-md-6 fade-in">
+        <div class="card-dark skill-item">
+          <div class="skill-header">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-pct">{{ skill.proficiency }}%</span>
+          </div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" data-pct="{{ skill.proficiency }}"></div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if not frontend and not backend and not database and not tools %}
+    <div class="text-center py-5 fade-in">
+      <i class="bi bi-lightning-charge" style="font-size:4rem;color:var(--muted);"></i>
+      <p style="color:var(--muted);margin-top:16px;">Add your skills from the admin panel!</p>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

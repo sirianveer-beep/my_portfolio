@@ -1,0 +1,131 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Shreedevi | Full Stack Developer{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="hero-tag">⚡ Available for work</div>
+        <h1 class="hero-title">
+          Hi, I'm<br>
+          <span class="highlight">Shreedevi</span>
+        </h1>
+        <p class="hero-subtitle typed-text" style="min-height:28px; color:#06b6d4; font-weight:600;"></p>
+        <p class="hero-subtitle">
+          A passionate Full Stack Developer from Gulbarga, India — building elegant, 
+          scalable web experiences with Django, Python &amp; modern frontend tools.
+        </p>
+        <div class="hero-btns d-flex flex-wrap gap-3">
+          <a href="{% url 'projects' %}" class="btn-primary-custom">
+            <i class="bi bi-grid-3x3-gap-fill"></i> View My Work
+          </a>
+          <a href="{% url 'contact' %}" class="btn-outline-custom">
+            <i class="bi bi-chat-dots"></i> Let's Talk
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">6-7</div>
+            <div class="stat-label">Technologies</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+        <div style="width:320px;height:320px;border-radius:50%;background:linear-gradient(135deg,rgba(124,58,237,0.3),rgba(6,182,212,0.3));display:flex;align-items:center;justify-content:center;border:2px solid rgba(124,58,237,0.3);animation:glowPulse 4s ease-in-out infinite;">
+          <i class="bi bi-code-slash" style="font-size:8rem;color:rgba(124,58,237,0.7);"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECTS -->
+{% if featured_projects %}
+<section style="background:var(--bg2);">
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="section-tag">— portfolio —</div>
+      <h2 class="section-title">Featured <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Projects</span></h2>
+      <div class="section-line mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      {% for project in featured_projects %}
+      <div class="col-md-4 fade-in">
+        <div class="project-card h-100">
+          <div class="project-img-placeholder">💻</div>
+          <div class="project-body">
+            <div class="project-title">{{ project.title }}</div>
+            <div class="project-desc">{{ project.description|truncatechars:100 }}</div>
+            <div>
+              {% for tech in project.tech_stack.split %}
+              <span class="tech-badge">{{ tech }}</span>
+              {% endfor %}
+            </div>
+            <div class="project-links">
+              {% if project.github_link %}
+              <a href="{{ project.github_link }}" class="project-link" target="_blank">
+                <i class="bi bi-github"></i> Code
+              </a>
+              {% endif %}
+              {% if project.live_link %}
+              <a href="{{ project.live_link }}" class="project-link" target="_blank">
+                <i class="bi bi-arrow-up-right-square"></i> Live
+              </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5 fade-in">
+      <a href="{% url 'projects' %}" class="btn-primary-custom">View All Projects <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- SKILLS PREVIEW -->
+<section>
+  <div class="container">
+    <div class="text-center mb-5 fade-in">
+      <div class="section-tag">— expertise —</div>
+      <h2 class="section-title">Tech <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Stack</span></h2>
+      <div class="section-line mx-auto"></div>
+    </div>
+    <div class="row g-3 skills-section">
+      {% for skill in skills %}
+      <div class="col-md-4 fade-in">
+        <div class="card-dark">
+          <div class="skill-header">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-pct">{{ skill.proficiency }}%</span>
+          </div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" data-pct="{{ skill.proficiency }}"></div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center" style="color:var(--muted);">Add skills from the admin panel.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--bg2);">
+  <div class="container text-center fade-in">
+    <h2 class="section-title mb-3">Let's Build Something <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Amazing</span></h2>
+    <p style="color:var(--muted);max-width:500px;margin:0 auto 32px;">Open to internships, freelance projects and full-time roles. Let's connect!</p>
+    <a href="{% url 'contact' %}" class="btn-primary-custom">
+      <i class="bi bi-send-fill"></i> Get In Touch
+    </a>
+  </div>
+</section>
+
+{% endblock %}

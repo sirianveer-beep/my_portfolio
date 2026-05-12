@@ -1,0 +1,88 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}About | Shreedevi{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="container position-relative">
+    <div class="section-tag">— get to know me —</div>
+    <h1 class="section-title">About <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Me</span></h1>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <!-- Bio -->
+    <div class="row align-items-center g-5 mb-5 fade-in">
+      <div class="col-lg-5 text-center">
+        <div style="width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,rgba(124,58,237,0.3),rgba(6,182,212,0.3));display:inline-flex;align-items:center;justify-content:center;border:2px solid rgba(124,58,237,0.4);">
+          <i class="bi bi-person-fill" style="font-size:6rem;color:rgba(124,58,237,0.8);"></i>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="section-tag">— bio —</div>
+        <h2 class="mb-3" style="font-size:2rem;">Shreedevi Anaveerayy</h2>
+        <p style="color:var(--accent2);font-weight:600;margin-bottom:16px;">Full Stack Developer · Gulbarga, India</p>
+        {% if about %}
+        <p style="color:var(--muted);line-height:1.8;">{{ about.bio }}</p>
+        {% else %}
+        <p style="color:var(--muted);line-height:1.8;">
+          I'm a passionate Full Stack Developer who loves building clean, functional, and beautiful web applications. 
+          With a strong foundation in Django and Python, I enjoy turning complex problems into simple, elegant solutions. 
+          Always learning, always building — one project at a time.
+        </p>
+        {% endif %}
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="https://github.com/sirianveer-beep" target="_blank" class="btn-outline-custom" style="padding:10px 20px;font-size:0.9rem;">
+            <i class="bi bi-github"></i> GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/shreedevi-anaveerayy-6751b2316/" target="_blank" class="btn-outline-custom" style="padding:10px 20px;font-size:0.9rem;">
+            <i class="bi bi-linkedin"></i> LinkedIn
+          </a>
+          <a href="mailto:sirianveer@gmail.com" class="btn-primary-custom" style="padding:10px 20px;font-size:0.9rem;">
+            <i class="bi bi-envelope"></i> Email Me
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-5">
+      <!-- Education -->
+      <div class="col-lg-6 fade-in">
+        <div class="cat-badge"><i class="bi bi-mortarboard-fill"></i> Education</div>
+        <div class="timeline">
+          {% for edu in educations %}
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">{{ edu.year_start }} — {% if edu.year_end %}{{ edu.year_end }}{% else %}Present{% endif %}</div>
+            <div class="timeline-title">{{ edu.degree }}</div>
+            <div class="timeline-sub">{{ edu.institution }}</div>
+            {% if edu.description %}<div class="timeline-desc">{{ edu.description }}</div>{% endif %}
+          </div>
+          {% empty %}
+          <p style="color:var(--muted);">Add education from admin panel.</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Experience -->
+      <div class="col-lg-6 fade-in">
+        <div class="cat-badge"><i class="bi bi-briefcase-fill"></i> Experience</div>
+        <div class="timeline">
+          {% for exp in experiences %}
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--accent2);box-shadow:0 0 10px var(--accent2);"></div>
+            <div class="timeline-year">{{ exp.year_start }} — {% if exp.is_current %}Present{% elif exp.year_end %}{{ exp.year_end }}{% endif %}</div>
+            <div class="timeline-title">{{ exp.title }}</div>
+            <div class="timeline-sub">{{ exp.company }}</div>
+            <div class="timeline-desc">{{ exp.description }}</div>
+          </div>
+          {% empty %}
+          <p style="color:var(--muted);">Add experience from admin panel.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

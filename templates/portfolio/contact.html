@@ -1,0 +1,90 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Contact | Shreedevi{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="container position-relative">
+    <div class="section-tag">— reach out —</div>
+    <h1 class="section-title">Get In <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Touch</span></h1>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- Contact Info -->
+      <div class="col-lg-4 fade-in">
+        <h3 class="mb-4" style="font-weight:700;">Let's connect!</h3>
+        <p style="color:var(--muted);margin-bottom:32px;line-height:1.8;">
+          Whether you have a project in mind, a question, or just want to say hi — 
+          my inbox is always open. I'll try my best to get back to you!
+        </p>
+
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+          <div>
+            <div style="font-size:0.75rem;color:var(--muted);">Email</div>
+            <div style="font-weight:600;">sirianveer@gmail.com</div>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div>
+            <div style="font-size:0.75rem;color:var(--muted);">Location</div>
+            <div style="font-weight:600;">Gulbarga, Karnataka, India</div>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="bi bi-github"></i></div>
+          <div>
+            <div style="font-size:0.75rem;color:var(--muted);">GitHub</div>
+            <a href="https://github.com/sirianveer-beep" target="_blank" style="font-weight:600;color:var(--accent2);text-decoration:none;">sirianveer-beep</a>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="bi bi-linkedin"></i></div>
+          <div>
+            <div style="font-size:0.75rem;color:var(--muted);">LinkedIn</div>
+            <a href="https://www.linkedin.com/in/shreedevi-anaveerayy-6751b2316/" target="_blank" style="font-weight:600;color:var(--accent2);text-decoration:none;">Shreedevi Anaveerayy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-lg-8 fade-in">
+        <div class="card-dark" style="padding:40px;">
+          <h4 style="font-weight:700;margin-bottom:28px;">Send a Message</h4>
+          <form method="POST" class="contact-form">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" name="name" placeholder="Your Name" required/>
+              </div>
+              <div class="col-md-6">
+                <input type="email" name="email" placeholder="Your Email" required/>
+              </div>
+              <div class="col-12">
+                <input type="text" name="subject" placeholder="Subject" required/>
+              </div>
+              <div class="col-12">
+                <textarea name="message" rows="6" placeholder="Your Message..." required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-primary-custom w-100" style="justify-content:center;padding:14px;">
+                  <i class="bi bi-send-fill"></i> Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Projects | Shreedevi{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="container position-relative">
+    <div class="section-tag">— my work —</div>
+    <h1 class="section-title">All <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Projects</span></h1>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="row g-4">
+      {% for project in projects %}
+      <div class="col-md-6 col-lg-4 fade-in">
+        <div class="project-card h-100">
+          <div class="project-img-placeholder">
+            {% if project.emoji %}{{ project.emoji }}{% elif project.is_featured %}⭐{% else %}💻{% endif %}
+          </div>
+          <div class="project-body">
+            {% if project.is_featured %}
+            <span style="font-size:0.75rem;color:var(--accent2);font-family:'Space Mono',monospace;letter-spacing:1px;">★ FEATURED</span>
+            {% endif %}
+            <div class="project-title mt-1">{{ project.title }}</div>
+            <div class="project-desc">{{ project.description }}</div>
+            <div>
+              {% for tech in project.tech_stack.split %}
+              <span class="tech-badge">{{ tech }}</span>
+              {% endfor %}
+            </div>
+            <div class="project-links">
+              {% if project.github_link %}
+              <a href="{{ project.github_link }}" class="project-link" target="_blank">
+                <i class="bi bi-github"></i> Source Code
+              </a>
+              {% endif %}
+              {% if project.live_link %}
+              <a href="{{ project.live_link }}" class="project-link" target="_blank">
+                <i class="bi bi-arrow-up-right-square"></i> Live Demo
+              </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center py-5">
+        <i class="bi bi-folder-x" style="font-size:4rem;color:var(--muted);"></i>
+        <p style="color:var(--muted);margin-top:16px;">No projects yet. Add them from the admin panel!</p>
+        <a href="/admin/" class="btn-primary-custom mt-3" style="display:inline-flex;">Go to Admin</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
